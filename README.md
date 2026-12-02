@@ -1,0 +1,2 @@
+# gorszastrona
+gorszastrona.pl
