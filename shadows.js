@@ -67,7 +67,7 @@ void main(){
       gl.texParameteri(gl.TEXTURE_2D, k, val);
 
     const resize = () => {
-      const dpr = Math.min(devicePixelRatio, 1.5);
+      const dpr = 1;
       canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr;
       gl.viewport(0, 0, canvas.width, canvas.height);
       // emulate object-fit: cover
@@ -76,12 +76,14 @@ void main(){
     };
     addEventListener("resize", resize); resize();
 
-    let raf, t0 = performance.now(), mx = 0, my = 0, tx = 0, ty = 0;
+    let raf, last = performance.now(), t = 0, mx = 0, my = 0, tx = 0, ty = 0;
     addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth - .5; ty = -(e.clientY / innerHeight - .5); });
     const frame = (now) => {
-      mx += (tx - mx) * .03; my += (ty - my) * .03; // easing keeps it soft
+      const dt = Math.min((now - last) / 1000, .05); last = now; // clamp: no jump after a hidden tab
+      const k = 1 - Math.exp(-dt * 2); // frame-rate independent easing keeps it soft
+      mx += (tx - mx) * k; my += (ty - my) * k; t += dt;
       gl.uniform2f(uM, mx, my);
-      gl.uniform1f(uT, (now - t0) / 1000);
+      gl.uniform1f(uT, t);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       raf = requestAnimationFrame(frame);
     };

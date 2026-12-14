@@ -39,7 +39,7 @@ main > :not(canvas):not(.grain) { position: relative; }
   height: 100%;
 }
 
-#shadows { opacity: 0; transition: opacity 1.2s ease; }
+#shadows { opacity: 0; transition: opacity 1.2s var(--ease); }
 #shadows.on { opacity: 1; }
 
 /* faint plaster grain over the wall */
@@ -93,22 +93,20 @@ h2 {
   letter-spacing: 0;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease);
 }
-.btn:hover { opacity: 0.92; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: rgb(120, 47, 1); } }
 .btn:active { transform: scale(0.97); }
 .btn:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
 
 /* one calm entrance, staggered */
 @media (prefers-reduced-motion: no-preference) {
-  .top, h1, h2, .cta p, .btn {
-    animation: rise 0.9s var(--ease) both;
+  h1, h2, .cta p, .btn {
+    animation: rise 600ms var(--ease) both;
   }
-  .top { animation-delay: 0.1s; }
-  h1 { animation-delay: 0.2s; }
-  h2 { animation-delay: 0.35s; }
-  .cta p { animation-delay: 0.5s; }
-  .btn { animation-delay: 0.62s; }
+  h2 { animation-delay: 80ms; }
+  .cta p { animation-delay: 160ms; }
+  .btn { animation-delay: 260ms; }
 }
 @keyframes rise {
   from { opacity: 0; transform: translateY(12px); }
