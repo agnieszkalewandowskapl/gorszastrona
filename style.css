@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Geist Serif";
-  src: url("assets/GeistSerif-Regular.woff2") format("woff2");
+  font-family: "Argesta Display";
+  src: url("assets/ArgestaDisplay-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -14,7 +14,7 @@
 * { box-sizing: border-box; margin: 0; }
 
 body {
-  font-family: "Geist Serif", Georgia, serif;
+  font-family: "Argesta Display", Georgia, serif;
   -webkit-font-smoothing: antialiased;
   background: #000;
 }
